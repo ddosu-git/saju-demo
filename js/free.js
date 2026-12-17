@@ -173,7 +173,8 @@
       </div>`;
   }
 
-  function todayHtml(r) {
+  function todayHtml(r, p) {
+    if (window.Today) return window.Today.html(r, p, TODAY) + todayCta();
     const now = new Date();
     const d = S.dayLuck(r, now);
     const [kw, good, care] = TODAY[d.천간];
@@ -184,7 +185,15 @@
       <p style="margin:0">${good}</p>
       <p style="margin:0">💡 ${care}</p>
       <div class="chips"><span class="chip">오늘 나에게 오는 기운: ${d.천간}·${d.지지}</span><span class="chip">행운의 색: ${color}</span></div>
-    </div>`;
+    </div>` + ctaHtml();
+  }
+
+  // 오늘의 운세 끝: 하루 → 한 달 → 한 해로 이어 보기 (신년운세가 있으면 그것, 없으면 대표 상품)
+  function todayCta() {
+    const p = window.SHOP.products.find((x) => x.id === "신년운세") || window.SHOP.products[0];
+    return `<div class="cta card"><p style="margin:0 0 4px"><b>오늘 하루가 궁금했다면, 열두 달은 어떨까요?</b></p>
+      <p class="hint">이번 달과 내년 열두 달의 흐름, 좋은 달과 조심할 달을 사주로 풀어 분석지로 보내 드려요.</p>
+      <a class="btn" href="order.html?p=${encodeURIComponent(p.id)}">${p.emoji} ${p.title} 받아 보기 · ${won(p.price)}</a></div>`;
   }
 
   function ctaHtml() {
@@ -199,7 +208,7 @@
     if (!r) return editProfile();
     const out = $("#f-result");
     out.innerHTML = tab === "today"
-      ? todayHtml(r) + `<p class="hint" style="margin-top:12px">${esc(p.name)}님의 일간 <b>${r.일간}(${r.일간오행})</b>과 오늘 일진의 관계로 본 하루 운세입니다. 매일 바뀌어요.</p>` + ctaHtml()
+      ? todayHtml(r, p) + `<p class="hint" style="margin-top:12px">${esc(p.name)}님의 일간 <b>${r.일간}(${r.일간오행})</b>·용신·일지와 오늘 일진의 관계로 본 하루 운세입니다. 매일 바뀌어요.</p>`
       : `<div class="pillars">${pillarsHtml(r)}</div><div class="bars">${barsHtml(r)}</div>`
         + `<p class="hint" style="margin-top:8px">${r.입력.달력} ${r.입력.날짜}${r.입력.달력 === "양력" ? ` (음력 ${r.음력})` : ` (양력 ${r.양력})`} · ${r.보정.join(", ")}</p>`
         + previewText(r) + teaserHtml(r, p);

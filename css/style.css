@@ -110,6 +110,32 @@ legend { font-weight: 700; padding: 0 6px; font-family: "Noto Serif KR", serif; 
 .luck .big { font: 700 22px "Noto Serif KR", serif; }
 .chips { display: flex; gap: 6px; flex-wrap: wrap; }
 .chip { background: var(--soft); border-radius: 999px; padding: 4px 12px; font-size: 13px; }
+/* 오늘의 운세 */
+.today-head .stars { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--muted); }
+.star5 { position: relative; display: inline-block; color: var(--line); font-size: 22px; letter-spacing: 2px; line-height: 1; }
+.star5 > span { position: absolute; left: 0; top: 0; overflow: hidden; white-space: nowrap; color: var(--accent); }
+.letter { margin-top: 14px; background: var(--soft); border-style: dashed; }
+.letter h4 { margin: 0 0 8px; font: 700 17px "Noto Serif KR", serif; }
+.letter p { margin: 0; line-height: 1.8; }
+.letter .sign { text-align: right; color: var(--muted); font-size: 14px; margin-top: 6px; }
+.fields { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.field { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px; }
+.field p { margin: 6px 0 0; font-size: 14px; line-height: 1.6; }
+.flow { margin-top: 14px; display: grid; gap: 8px; }
+.flow p { margin: 0; line-height: 1.6; }
+.times { list-style: none; margin: 0; padding: 6px 14px; }
+.times li { display: grid; grid-template-columns: 44px 1fr; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.times li:last-child { border-bottom: 0; }
+.lucky { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.lucky div { background: var(--soft); border-radius: var(--radius); padding: 10px 12px; display: grid; gap: 2px; }
+.lucky span { font-size: 13px; color: var(--muted); }
+.week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; align-items: end; height: 120px; }
+.wk { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; font-size: 12px; }
+.wk .col { width: 60%; background: var(--muted); opacity: .45; border-radius: 6px 6px 2px 2px; min-height: 8px; }
+.wk.on .col { background: var(--accent); opacity: 1; }
+.wk b { margin-top: 4px; } .wk small { color: var(--muted); }
+.tomorrow { margin-top: 14px; display: grid; gap: 4px; }
+@media (max-width: 360px) { .fields, .lucky { grid-template-columns: 1fr; } }
 .cta { margin-top: 18px; text-align: center; }
 .tabs { display: flex; gap: 6px; margin-bottom: 14px; }
 .tabs button { flex: 1; padding: 10px; border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 8px; font: 600 15px "Noto Sans KR", sans-serif; cursor: pointer; }

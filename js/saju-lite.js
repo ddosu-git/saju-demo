@@ -128,5 +128,5 @@
       운성: unseong(r.일간, gz[1]), 오행: elemOf(gz[0]) };
   }
 
-  return { calc, dayLuck, elemOf, ko, ELEM_HANJA, GAN, ZHI, PLACES };
+  return { calc, dayLuck, elemOf, ko, shishen, ELEM_HANJA, GAN, ZHI, PLACES };
 });

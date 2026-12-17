@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- site_build: 최신 확인 -->
+<meta name="build" content="d8626275d40b">
+<script>/* 예전 화면 방지 (site_build.py 가 관리 · 손으로 고치지 마세요): 서버의 최신 빌드와 다르면 한 번 새로 불러온다 */
+(function () {
+  var mine = document.querySelector('meta[name="build"]').content;
+  fetch("version.json?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (v) {
+    if (!v.build || v.build === mine) return;
+    var u = new URL(location.href);
+    if (u.searchParams.get("_b") === v.build) return;  // 새로 불렀는데도 다르면 반복하지 않는다
+    u.searchParams.set("_b", v.build);
+    location.replace(u.toString());
+  }).catch(function () {});
+})();
+</script>
+<meta name="robots" content="noindex, nofollow">
+<title>상담 데이터</title>
+<link rel="stylesheet" href="css/style.css?v=ef431269d2">
+<script src="vendor/lunar.js?v=9750324bfe"></script>
+<script src="js/saju-full.js?v=a78f654e75"></script>
+<script src="js/consult.js?v=f378249721" defer></script>
+<style>
+  .cs { padding: 16px 0 40px; }
+  .cs h1 { font-size: 22px; margin: 4px 0 2px; }
+  .cs .note { color: var(--muted); font-size: 13px; margin: 0 0 14px; }
+  .cs .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+  .cs .chips label { border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; font-size: 14px; cursor: pointer; background: var(--card); }
+  .cs .chips input { display: none; }
+  .cs .chips input:checked + span { color: var(--accent); font-weight: 700; }
+  .cs .chips label:has(input:checked) { border-color: var(--accent); }
+  .cs .person { margin-bottom: 12px; }
+  .cs .person h2 { font-size: 15px; margin: 0 0 8px; display: flex; justify-content: space-between; align-items: center; }
+  .cs .f { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .cs .f .full { grid-column: 1 / -1; }
+  .cs input[type=text], .cs input[type=date], .cs input[type=number], .cs select {
+    width: 100%; font: 16px "Noto Sans KR", sans-serif; padding: 10px 12px; border: 1px solid var(--line);
+    border-radius: 10px; background: var(--paper); color: var(--ink); }
+  .cs .lbl { font-size: 12px; color: var(--muted); display: block; margin-bottom: 2px; }
+  .cs .seg { display: flex; gap: 6px; }
+  .cs .seg label { flex: 1; text-align: center; border: 1px solid var(--line); border-radius: 10px; padding: 9px 0; cursor: pointer; background: var(--paper); }
+  .cs .seg input { display: none; }
+  .cs .seg label:has(input:checked) { border-color: var(--accent); color: var(--accent); font-weight: 700; }
+  .cs .x { background: none; border: 0; color: var(--muted); font-size: 13px; cursor: pointer; }
+  .cs .go { width: 100%; margin: 6px 0 10px; padding: 14px; font-size: 16px; }
+  .cs .msg { font-size: 14px; margin: 0 0 8px; min-height: 1.4em; }
+  .cs .msg.ok { color: var(--good); }
+  .cs .msg.err { color: var(--warn); }
+  .cs textarea { width: 100%; height: 260px; font: 12px/1.5 ui-monospace, Consolas, monospace; padding: 10px; border: 1px solid var(--line);
+    border-radius: 10px; background: var(--card); color: var(--ink); }
+</style>
+</head>
+<body>
+<div class="app">
+<main class="wrap cs">
+  <h1 class="serif">상담 데이터 만들기</h1>
+  <p class="note">생일을 넣고 버튼을 누르면 [사주 데이터]가 복사됩니다. 제미나이 상담 젬에 붙여 넣으세요. 입력한 정보는 이 폰에 저장하지 않습니다.</p>
+
+  <div class="chips" id="products"></div>
+
+  <div class="card person" id="me">
+    <h2>손님</h2>
+  </div>
+  <div id="others"></div>
+  <button type="button" class="btn ghost small" id="add" hidden>+ 함께 볼 사람 추가</button>
+
+  <div class="card person" id="opt-year" hidden>
+    <span class="lbl">신년운세 연도</span><input type="number" id="year" inputmode="numeric">
+  </div>
+  <div class="card person" id="opt-dream" hidden>
+    <span class="lbl">꿈 꾼 날</span><input type="date" id="dream-date">
+  </div>
+
+  <button type="button" class="btn go" id="go">데이터 만들고 복사</button>
+  <p class="msg" id="msg" role="status"></p>
+  <textarea id="out" readonly hidden></textarea>
+  <button type="button" class="btn ghost small" id="copy" hidden>다시 복사</button>
+</main>
+</div>
+</body>
+</html>
